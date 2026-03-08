@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Compra exitosa</title>
+  <link rel="stylesheet" href="../public/css/stylesV.css">
+</head>
+<body>
+  <main class="contenido-principal" style="max-width:680px;margin:auto;text-align:center">
+    <h2>¡Gracias por tu compra!</h2>
+    <p>Tu compra se ha registrado correctamente.</p>
+
+    <button class="boton boton-factura"
+      onclick="window.open('../model/generar_factura.php?id_venta=' + localStorage.getItem('ultimaVentaId'), '_blank')">
+      <i class="fas fa-file-pdf"></i> Ver Factura
+    </button>
+
+    <br><br>
+    <a href="../index.html" class="boton boton-outline">Volver al inicio</a>
+  </main>
+</body>
+</html>

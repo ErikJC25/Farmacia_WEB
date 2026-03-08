@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Lotes - Farmacia</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        form { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        div { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="number"], input[type="date"], select {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background-color: #0056b3; }
+        .mensaje-error { color: red; font-size: 0.9em; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Registro de Lotes de Producto</h1>
+
+    <form action="controladores/LoteController.php" method="POST">
+        <input type="hidden" name="accion" value="guardarLote">
+
+        <div>
+            <label for="id_producto">Producto:</label>
+            <select id="id_producto" name="id_producto" required>
+                <option value="">Seleccione un Producto...</option>
+                {{#each productos}}
+                    <option value="{{this.id_producto}}">{{this.nombre}} ({{this.codigo_producto}})</option>
+                {{/each}}
+            </select>
+            <span class="mensaje-error" id="error_producto"></span>
+        </div>
+
+        <div>
+            <label for="numero_lote">Número de Lote:</label>
+            <input type="text" id="numero_lote" name="numero_lote" required>
+            <span class="mensaje-error" id="error_lote"></span>
+        </div>
+
+        <div>
+            <label for="cantidad_ingresada">Cantidad Ingresada:</label>
+            <input type="number" id="cantidad_ingresada" name="cantidad_ingresada" min="1" required>
+            <span class="mensaje-error" id="error_cantidad"></span>
+        </div>
+
+        <div>
+            <label for="fecha_caducidad">Fecha de Caducidad:</label>
+            <input type="date" id="fecha_caducidad" name="fecha_caducidad" required>
+            <span class="mensaje-error" id="error_caducidad"></span>
+        </div>
+
+        <div>
+            <label for="id_proveedor_fk">Proveedor:</label>
+            <select id="id_proveedor_fk" name="id_proveedor_fk">
+                <option value="">Seleccione un Proveedor (Opcional)</option>
+                {{#each proveedores}}
+                    <option value="{{this.id_proveedor}}">{{this.nombre_empresa}}</option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div>
+            <label for="numero_factura_ingreso">Número de Factura de Ingreso:</label>
+            <input type="text" id="numero_factura_ingreso" name="numero_factura_ingreso">
+        </div>
+
+        <button type="submit">Registrar Lote</button>
+    </form>
+</body>
+</html>

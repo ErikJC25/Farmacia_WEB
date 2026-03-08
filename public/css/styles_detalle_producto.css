@@ -1,0 +1,116 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5; /* --color-fondo-principal */
+    color: #333333; /* --color-texto-principal */
+    line-height: 1.6;
+}
+
+h1 {
+    text-align: center;
+    color: #1a1a1a; /* Similar a --color-fondo-hero o un color oscuro para títulos */
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.product-info-container {
+    background-color: #ffffff; /* --color-fondo-secundario */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* --sombra-tarjeta */
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    display: grid;
+    grid-template-columns: 1fr; /* Por defecto una columna */
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .product-info-container {
+        grid-template-columns: repeat(2, 1fr); /* Dos columnas en pantallas más grandes */
+    }
+}
+
+.product-image {
+    grid-column: 1 / -1; /* Ocupa todo el ancho en cualquier tamaño */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.product-image label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #666666; /* --color-texto-secundario */
+}
+
+.product-image img {
+    max-width: 250px;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    object-fit: contain;
+}
+
+.product-image p {
+    color: #999;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.product-info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.product-info-item:last-of-type {
+    border-bottom: none;
+}
+
+.product-info-item label {
+    font-weight: 600;
+    color: #333333; /* --color-texto-principal */
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+.product-info-item span {
+    color: #666666; /* --color-texto-secundario */
+    font-size: 1em;
+    word-wrap: break-word; /* Permite que el texto largo se ajuste */
+}
+
+/* Estilo para el mensaje de "No se encontró" */
+.product-info-container p[style*="color: red;"] {
+    grid-column: 1 / -1; /* Centrar en el contenedor */
+    text-align: center;
+    color: #ef4444 !important; /* --color-modulo-usuarios */
+    font-weight: 600;
+    padding: 20px;
+    background-color: #ffebee;
+    border-radius: 8px;
+}
+
+.back-button {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background-color: #f6c944; /* --color-resaltado */
+    color: #1a1a1a; /* Texto oscuro para contraste */
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.back-button:hover {
+    background-color: #e6b43a; /* Un tono más oscuro para el hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}

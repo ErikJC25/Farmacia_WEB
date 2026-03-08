@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayuda - Farmacia San Martín</title>
+    <link rel="stylesheet" href="../public/css/stylesAyudaUser.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-pills"></i>
+            <h1>Farmacia San Martín</h1>
+          </div>
+          <nav class="nav">
+            <a href="vUser.html" class="nav-link">Inicio</a>
+            <a href="#catalogo" class="nav-link">Catálogo</a>
+            <a href="#carrito" class="nav-link">Carrito</a>
+            <a href="#pago" class="nav-link">Pago</a>
+            <a href="vUser.html" class="nav-link">Volver al Sistema</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h2>Centro de Ayuda</h2>
+          <p>Guía completa para usar nuestro sistema de manera eficiente</p>
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="Buscar en la ayuda..."
+              id="searchInput"
+            />
+            <button type="button" id="searchBtn">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Navegación rápida -->
+        <section class="quick-nav">
+          <h3>Navegación Rápida</h3>
+          <div class="quick-nav-grid">
+            <a href="#navegacion" class="quick-nav-item">
+              <i class="fas fa-compass"></i>
+              <span>Navegación</span>
+            </a>
+            <a href="#catalogo" class="quick-nav-item">
+              <i class="fas fa-book"></i>
+              <span>Catálogo</span>
+            </a>
+            <a href="#carrito" class="quick-nav-item">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Carrito</span>
+            </a>
+            <a href="#pago" class="quick-nav-item">
+              <i class="fas fa-credit-card"></i>
+              <span>Proceso de Pago</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Navegación Principal -->
+        <section id="navegacion" class="help-section">
+          <div class="section-header">
+            <i class="fas fa-compass section-icon"></i>
+            <h3>1. Navegación Principal</h3>
+          </div>
+          <div class="section-content">
+            <p>
+              Al ingresar al sistema, serás recibido por la página de
+              bienvenida. Aquí encontrarás las siguientes opciones principales:
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-book"></i>
+                </div>
+                <h4>Catálogo de Productos</h4>
+                <p>
+                  Explora nuestro amplio surtido de medicamentos, vitaminas y
+                  productos de salud disponibles.
+                </p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-question-circle"></i>
+                </div>
+                <h4>Ayuda</h4>
+                <p>
+                  Accede a esta guía detallada sobre cómo utilizar el sistema y
+                  resolver cualquier duda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Catálogo de Productos -->
+        <section id="catalogo" class="help-section">
+          <div class="section-header">
+            <i class="fas fa-book section-icon"></i>
+            <h3>2. Catálogo de Productos</h3>
+          </div>
+          <div class="section-content">
+            <p>
+              Al hacer clic en "Catálogo de Productos", serás dirigido a la
+              página principal de nuestro inventario.
+            </p>
+
+            <div class="subsection">
+              <h4>2.1 Búsqueda y Filtrado de Productos</h4>
+              <div class="info-box">
+                <div class="info-item">
+                  <i class="fas fa-search"></i>
+                  <div>
+                    <strong>Buscador de Productos:</strong>
+                    <p>
+                      En la parte superior, encontrarás un campo de búsqueda
+                      donde puedes escribir el nombre de un producto para
+                      encontrarlo rápidamente.
+                    </p>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-filter"></i>
+                  <div>
+                    <strong>Filtros de Categorías:</strong>
+                    <p>
+                      Botones que te permiten filtrar productos por categoría:
+                      OTC, Con Receta, Higiene, Salud Bucal, Bebé, y Cosméticos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <h4>2.2 Información del Producto y Disponibilidad</h4>
+              <div class="product-info-grid">
+                <div class="product-info-card">
+                  <div class="status-indicator available">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Disponible</span>
+                  </div>
+                  <p>El producto tiene suficiente stock para tu compra.</p>
+                </div>
+                <div class="product-info-card">
+                  <div class="status-indicator low-stock">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Stock Bajo</span>
+                  </div>
+                  <p>
+                    Quedan pocas unidades. Te recomendamos adquirirlo pronto.
+                  </p>
+                </div>
+                <div class="product-info-card">
+                  <div class="status-indicator out-of-stock">
+                    <i class="fas fa-times-circle"></i>
+                    <span>Agotado</span>
+                  </div>
+                  <p>
+                    El producto no está disponible para compra en este momento.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <h4>2.3 Añadir Productos al Carrito</h4>
+              <div class="step-by-step">
+                <div class="step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h5>Selecciona el producto</h5>
+                    <p>
+                      Encuentra el producto que necesitas usando el buscador o
+                      navegando por categorías.
+                    </p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h5>Verifica disponibilidad</h5>
+                    <p>
+                      Asegúrate de que el producto esté disponible o tenga stock
+                      suficiente.
+                    </p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h5>Añadir al carrito</h5>
+                    <p>
+                      Haz clic en el botón "Añadir al Carrito" debajo del
+                      producto.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Carrito de Compras -->
+        <section id="carrito" class="help-section">
+          <div class="section-header">
+            <i class="fas fa-shopping-cart section-icon"></i>
+            <h3>3. Carrito de Compras</h3>
+          </div>
+          <div class="section-content">
+            <p>
+              Puedes acceder a tu carrito de compras haciendo clic en el ícono
+              del carrito en la esquina superior derecha de la pantalla.
+            </p>
+
+            <div class="cart-demo">
+              <div class="cart-header">
+                <h4><i class="fas fa-shopping-cart"></i> Tu Carrito</h4>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item-info">
+                  <span class="item-name">Producto de ejemplo</span>
+                  <span class="item-price">$15.99</span>
+                </div>
+                <div class="cart-item-controls">
+                  <button class="quantity-btn">-</button>
+                  <span class="quantity">2</span>
+                  <button class="quantity-btn">+</button>
+                  <button class="remove-btn">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="cart-summary">
+                <div class="summary-line">
+                  <span>Subtotal:</span>
+                  <span>$31.98</span>
+                </div>
+                <div class="summary-line">
+                  <span>IVA (12%):</span>
+                  <span>$3.84</span>
+                </div>
+                <div class="summary-line total">
+                  <span>Total:</span>
+                  <span>$35.82</span>
+                </div>
+              </div>
+              <button class="checkout-btn">Proceder al Pago</button>
+            </div>
+
+            <div class="cart-functions">
+              <div class="function-item">
+                <i class="fas fa-plus-minus"></i>
+                <div>
+                  <strong>Ajustar Cantidad:</strong>
+                  <p>
+                    Usa los botones + y - para aumentar o disminuir la cantidad
+                    de cada producto.
+                  </p>
+                </div>
+              </div>
+              <div class="function-item">
+                <i class="fas fa-trash"></i>
+                <div>
+                  <strong>Eliminar Producto:</strong>
+                  <p>
+                    El ícono de la papelera te permite eliminar un producto de
+                    tu carrito.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Proceso de Pago -->
+        <section id="pago" class="help-section">
+          <div class="section-header">
+            <i class="fas fa-credit-card section-icon"></i>
+            <h3>4. Proceso de Pago</h3>
+          </div>
+          <div class="section-content">
+            <p>
+              Al hacer clic en "Proceder al Pago", serás dirigido a la página de
+              "Resumen de tu compra".
+            </p>
+
+            <div class="payment-process">
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="fas fa-list"></i>
+                </div>
+                <h4>Resumen del Pedido</h4>
+                <p>
+                  Revisa el detalle completo de tu compra, incluyendo nombres,
+                  cantidades y precios.
+                </p>
+              </div>
+
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h4>Forma de Envío</h4>
+                <div class="shipping-options">
+                  <div class="shipping-option">
+                    <input type="radio" name="shipping" id="delivery" checked />
+                    <label for="delivery">
+                      <i class="fas fa-truck"></i>
+                      Envío a domicilio
+                    </label>
+                  </div>
+                  <div class="shipping-option">
+                    <input type="radio" name="shipping" id="pickup" />
+                    <label for="pickup">
+                      <i class="fas fa-store"></i>
+                      Recoger en tienda
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <h4>Confirmar Compra</h4>
+                <p>
+                  Una vez seleccionada la forma de envío, haz clic en "Confirmar
+                  Compra" para finalizar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Consejos Adicionales -->
+        <section class="tips-section">
+          <div class="section-header">
+            <i class="fas fa-lightbulb section-icon"></i>
+            <h3>Consejos Útiles</h3>
+          </div>
+          <div class="tips-grid">
+            <div class="tip-card">
+              <i class="fas fa-clock"></i>
+              <h4>Horarios de Atención</h4>
+              <p>
+                Nuestra farmacia está abierta de lunes a domingo para atenderte
+                mejor.
+              </p>
+            </div>
+            <div class="tip-card">
+              <i class="fas fa-phone"></i>
+              <h4>Contacto</h4>
+              <p>
+                Si tienes dudas, contáctanos directamente en la farmacia o por
+                nuestros canales de soporte.
+              </p>
+            </div>
+            <div class="tip-card">
+              <i class="fas fa-map-marker-alt"></i>
+              <h4>Ubicación</h4>
+              <p>
+                Nos encontramos en Riobamba, Ecuador. Puedes actualizar tu
+                ubicación en el sistema.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>Farmacia San Martín</h4>
+            <p>
+              Tu salud es nuestra prioridad. Ofrecemos productos de calidad y un
+              servicio excepcional.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Ubicación</h4>
+            <p>Riobamba, Ecuador</p>
+            <button class="update-location-btn">Actualizar ubicación</button>
+          </div>
+          <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>¿Necesitas ayuda? Contáctanos</p>
+            <div class="contact-links">
+              <a href="#"><i class="fas fa-phone"></i> Teléfono</a>
+              <a href="#"><i class="fas fa-envelope"></i> Email</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Farmacia San Martín. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

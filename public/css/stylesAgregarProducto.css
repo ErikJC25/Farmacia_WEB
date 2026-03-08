@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Importar las variables de colores y sombras de tus otros estilos */
+/* Asegúrate de que la ruta sea correcta si cambias de lugar este archivo */
+@import url('stylesUsers.css'); /* O styles.css, o cssIngresoRegistro.css, dependiendo de tu estructura de variables principal */
+
+/* Estilos Generales para la Página */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-fondo-principal);
+    color: var(--color-texto-principal);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; /* Asegura que el body ocupe al menos toda la altura de la ventana */
+}
+
+h1 {
+    color: var(--color-texto-principal);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Contenedor del Formulario */
+form {
+    background-color: var(--color-fondo-secundario);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-tarjeta);
+    max-width: 700px; /* Limita el ancho del formulario */
+    width: 100%;
+    margin-bottom: 30px; /* Espacio debajo del formulario */
+    box-sizing: border-box; /* Incluye padding y border en el ancho total */
+}
+
+/* Estilo para cada grupo de label e input/textarea/select */
+form > div {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-texto-secundario);
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea,
+select {
+    width: calc(100% - 22px); /* Ancho completo menos padding y borde */
+    padding: 10px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--color-texto-principal);
+    background-color: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="file"] {
+    padding: 8px 10px; /* Un poco menos de padding para el input file */
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-resaltado);
+    box-shadow: 0 0 0 3px rgba(246, 201, 68, 0.2);
+    outline: none;
+}
+
+textarea {
+    resize: vertical; /* Permite redimensionar verticalmente */
+    min-height: 60px; /* Altura mínima para textareas */
+}
+
+/* Estilo para la previsualización de la imagen */
+.imagen-preview {
+    margin-top: 10px;
+    border: 1px dashed #ccc;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Para que la imagen no se desborde */
+}
+
+.imagen-preview img {
+    max-width: 100%;
+    max-height: 180px; /* Ajusta la altura máxima para la previsualización */
+    border-radius: 8px;
+    object-fit: contain; /* Asegura que la imagen se vea completa */
+}
+
+.imagen-preview p {
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+
+/* Botones de acción */
+input[type="submit"],
+button[type="button"] {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 15px; /* Espacio entre los botones */
+    font-size: 1rem;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+input[type="submit"] {
+    background-color: var(--color-modulo-ventas); /* Verde para Guardar */
+    color: var(--color-texto-claro);
+}
+
+input[type="submit"]:hover {
+    background-color: #36b068; /* Un tono más oscuro */
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+}
+
+button[type="button"] {
+    background-color: #e0e0e0; /* Gris claro para Cancelar */
+    color: var(--color-texto-principal);
+}
+
+button[type="button"]:hover {
+    background-color: #cccccc;
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    form {
+        padding: 20px 25px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        width: calc(100% - 20px); /* Ajuste de ancho para móviles */
+        font-size: 0.95rem;
+    }
+
+    input[type="submit"],
+    button[type="button"] {
+        width: calc(100% - 15px); /* Asegura que los botones ocupen el ancho completo menos el margen */
+        margin-right: 0;
+        margin-bottom: 15px; /* Espacio entre los botones en vertical */
+        font-size: 0.95rem;
+    }
+
+    /* En pantallas pequeñas, apila los botones */
+    form > input[type="submit"],
+    form > button[type="button"] {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    form {
+        padding: 15px;
+    }
+}

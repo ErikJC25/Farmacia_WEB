@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Importar las variables de colores y sombras de tus otros estilos */
+/* Asegúrate de que la ruta sea correcta si cambias de lugar este archivo */
+@import url('stylesUsers.css'); /* O styles.css, o cssIngresoRegistro.css, dependiendo de tu estructura de variables principal */
+
+/* Estilos Generales para la Página de Gestión */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-fondo-principal);
+    color: var(--color-texto-principal);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+h1 {
+    color: var(--color-texto-principal);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Contenedor de Controles (Filtro y Botón Agregar) */
+.controls-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    background-color: var(--color-fondo-secundario);
+    border-radius: 12px;
+    box-shadow: var(--sombra-tarjeta); /* Reutiliza la sombra de tus diseños */
+    gap: 15px; /* Espacio entre elementos flex */
+}
+
+.controls-container form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controls-container label {
+    font-weight: 600;
+    color: var(--color-texto-secundario);
+    font-size: 0.95rem;
+}
+
+.controls-container select {
+    padding: 10px 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 0.95rem;
+    color: var(--color-texto-principal);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.controls-container select:focus {
+    border-color: var(--color-resaltado);
+    box-shadow: 0 0 0 3px rgba(246, 201, 68, 0.2); /* Sombra de enfoque */
+    outline: none;
+}
+
+/* Botón "Agregar Nuevo Producto" */
+.add-button {
+    padding: 12px 25px;
+    background-color: var(--color-modulo-ventas); /* Usando un color de módulo para un botón primario */
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.add-button:hover {
+    background-color: #36b068; /* Un tono un poco más oscuro */
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover); /* Reutiliza la sombra de hover */
+}
+
+.add-button i {
+    font-size: 1.1rem; /* Si decides añadir un icono */
+}
+
+
+/* Estilos para la Tabla de Productos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--color-fondo-secundario);
+    border-radius: 12px;
+    overflow: hidden; /* Asegura que las esquinas redondeadas se apliquen bien */
+    box-shadow: var(--sombra-tarjeta);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee; /* Líneas divisorias más suaves */
+}
+
+th {
+    background-color: var(--color-fondo-principal); /* Fondo de cabecera diferente al cuerpo */
+    color: var(--color-texto-secundario);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Cebra para filas */
+}
+
+tbody tr:hover {
+    background-color: #f0f0f0; /* Resaltar fila al pasar el ratón */
+    cursor: pointer;
+}
+
+/* Estilos para los enlaces de acciones en la tabla */
+td a {
+    color: var(--color-modulo-online); /* Color azul para enlaces de acción */
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 8px;
+    border-radius: 5px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+td a:hover {
+    background-color: rgba(59, 130, 246, 0.1); /* Fondo suave al pasar el ratón */
+    color: #286bd6; /* Tono más oscuro al pasar el ratón */
+}
+
+/* Colores específicos para botones de acción (si los aplicas individualmente) */
+/* Por ejemplo, podrías tener clases .btn-editar, .btn-eliminar, .btn-detalles */
+/* .btn-editar { color: var(--color-modulo-inventario); } */
+/* .btn-eliminar { color: var(--color-modulo-usuarios); } */
+/* .btn-detalles { color: var(--color-texto-secundario); } */
+
+
+/* Responsive Design para la tabla */
+@media (max-width: 1024px) {
+    /* Ocultar algunas columnas para ahorrar espacio en pantallas medianas */
+    table th:nth-child(2), /* Código */
+    table td:nth-child(2),
+    table th:nth-child(5), /* Presentación */
+    table td:nth-child(5),
+    table th:nth-child(7), /* Fecha Creación */
+    table td:nth-child(7) {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .controls-container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .controls-container form {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    .controls-container select,
+    .add-button {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+
+    td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-left: 15px;
+        font-weight: 600;
+        text-align: left;
+        white-space: nowrap;
+        color: var(--color-texto-secundario);
+    }
+
+    /* Columnas visibles en móvil */
+    td:nth-of-type(1):before { content: "ID:"; }
+    td:nth-of-type(3):before { content: "NOMBRE:"; }
+    td:nth-of-type(4):before { content: "TIPO:"; }
+    td:nth-of-type(6):before { content: "STOCK:"; }
+    td:nth-of-type(8):before { content: "DETALLE:"; }
+    td:nth-of-type(9):before { content: "EDITAR:"; }
+    td:nth-of-type(10):before { content: "ELIMINAR:"; }
+
+    /* Ocultar las columnas que no se muestran */
+    table td:nth-child(2), /* Código */
+    table td:nth-child(5), /* Presentación */
+    table td:nth-child(7) { /* Fecha Creación */
+        display: none;
+    }
+
+    /* Ajuste para los enlaces de acción en móvil */
+    td:last-child {
+        text-align: center;
+        display: flex;
+        justify-content: space-around;
+        padding: 10px;
+        border-top: 1px solid #eee;
+    }
+}
+
+/* Estilos para los enlaces de acción en la tabla (Detalles, Editar, Eliminar) */
+.action-link {
+    display: inline-flex; /* Permite alinear el icono y el texto */
+    align-items: center; /* Centra verticalmente el contenido */
+    gap: 5px; /* Espacio entre el icono y el texto */
+    padding: 5px 9px; /* REDUCIDO: Relleno para que parezcan botones */
+    border-radius: 5px; /* Bordes ligeramente redondeados */
+    text-decoration: none; /* Eliminar subrayado por defecto */
+    font-weight: 500; /* Peso de la fuente */
+    transition: all 0.3s ease; /* Transición suave para hover */
+    color: var(--color-texto-claro); /* Color de texto por defecto (blanco) */
+    font-size: 0.875rem; /* REDUCIDO: Tamaño de fuente un poco más pequeño (ej. 14px) */
+}
+
+.action-link:hover {
+    transform: translateY(-1px); /* Efecto de "levantar" al pasar el ratón */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil al hacer hover */
+    opacity: 0.9; /* Ligera opacidad al hacer hover */
+    color: #f0f0f0; /* NUEVO: Un blanco ligeramente más suave para el hover del texto */
+}
+
+/* Colores específicos para cada tipo de enlace */
+.detail-link {
+    background-color: #3b82f6; /* Azul para Detalles (similar a module-online) */
+}
+
+.detail-link:hover {
+    background-color: #2563eb; /* Azul más oscuro al pasar el ratón */
+}
+
+.edit-link {
+    background-color: #f59e0b; /* Naranja para Editar (similar a module-inventario) */
+}
+
+.edit-link:hover {
+    background-color: #d97706; /* Naranja más oscuro al pasar el ratón */
+}
+
+.delete-link {
+    background-color: #ef4444; /* Rojo para Eliminar (similar a module-usuarios) */
+}
+
+.delete-link:hover {
+    background-color: #dc2626; /* Rojo más oscuro al pasar el ratón */
+}
+
+/* Asegúrate de que los íconos dentro de los enlaces también hereden el color */
+.action-link .fas {
+    color: inherit; /* Hereda el color del texto del enlace */
+    font-size: 0.9em; /* Ajusta el tamaño del icono un poco */
+}
+
+/* Puedes añadir esto para alinear el mensaje de "No se encontraron productos" */
+/* Si no lo quieres en el stylesGestion.css, puedes mantenerlo inline en el HTML como está ahora */
+.table td[colspan="11"] { /* Ajusta el colspan según el número total de columnas */
+    text-align: center;
+    color: #666;
+    padding: 20px;
+    font-style: italic;
+}

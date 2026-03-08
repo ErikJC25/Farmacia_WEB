@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Contenedor principal para ambas páginas */
+.auth-container {
+    background: var(--color-fondo-secundario);
+    border-radius: 20px;
+    box-shadow: var(--sombra-hover);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Contenedor más ancho para registro */
+.auth-register-container {
+    max-width: 450px;
+}
+
+/* Logo y subtítulo */
+.auth-logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-fondo-hero);
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: var(--color-texto-secundario);
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+/* Grupos de formulario */
+.auth-form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.auth-form-group label {
+    display: block;
+    color: var(--color-texto-principal);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.auth-form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+.auth-form-group input:focus {
+    outline: none;
+    border-color: var(--color-resaltado);
+}
+
+/* Fila de formulario para campos lado a lado */
+.auth-form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.auth-form-row .auth-form-group {
+    flex: 1;
+}
+
+/* Grupo de checkbox */
+.auth-checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.auth-checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-top: 3px;
+}
+
+.auth-checkbox-group label {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    line-height: 1.4;
+}
+
+.auth-checkbox-group a {
+    color: var(--color-resaltado);
+    text-decoration: none;
+}
+
+.auth-checkbox-group a:hover {
+    text-decoration: underline;
+}
+
+/* Botones principales */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--color-resaltado);
+    color: var(--color-fondo-hero);
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    background: #e6b43a;
+    transform: translateY(-2px);
+}
+
+/* Enlace de contraseña olvidada */
+.auth-forgot-password {
+    display: block;
+    color: var(--color-texto-secundario);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    transition: color 0.3s ease;
+}
+
+.auth-forgot-password:hover {
+    color: var(--color-resaltado);
+}
+
+/* Divisor */
+.auth-divider {
+    margin: 30px 0;
+    position: relative;
+    text-align: center;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.auth-divider span {
+    background: var(--color-fondo-secundario);
+    padding: 0 20px;
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+}
+
+/* Enlaces de navegación entre páginas */
+.auth-link {
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+}
+
+.auth-link a {
+    color: var(--color-resaltado);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.auth-link a:hover {
+    color: #e6b43a;
+}
+
+/* Estilos para los modales */
+.auth-modal {
+    display: none; /* Asegúrate de que esto esté presente y no sea sobreescrito */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: flex; /* Cambia a flex para que justify-content y align-items funcionen */
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto; /* Permite scroll en todo el modal si es necesario */
+}
+
+.auth-modal-content {
+    position: relative;
+    background: white;
+    padding: 20px; /* Mantén un buen padding interno */
+    border-radius: 10px;
+    width: 90%;
+    max-width: 450px;
+    /* margin: 20px auto; Esto se puede simplificar o eliminar si el flexbox del padre ya centra */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: authModalFadeIn 0.3s;
+    /* Modificación aquí: Elimina el margin tan restrictivo y deja que flexbox maneje el centrado */
+    /* margin: 5px auto 5px auto;  <-- ELIMINAR O COMENTAR ESTA LÍNEA */
+    /* Considera agregar un min-height si los modales son muy pequeños */
+    min-height: 200px; /* Ejemplo, ajusta según necesidad */
+    max-height: 90vh; /* Ajusta este valor para permitir más altura sin salirse de la vista */
+    overflow-y: auto; /* Añadir scroll si el contenido excede el max-height */
+    scrollbar-width: none; /* Oculta la barra de scroll para Firefox */
+    -ms-overflow-style: none;  /* Oculta la barra de scroll para IE/Edge */
+}
+
+/* Modal de registro más grande - Ajustes */
+.auth-register-modal .auth-modal-content {
+    max-width: 450px; /* Mantener max-width */
+    /* Modificación aquí: Eliminar el max-height tan pequeño */
+    /* max-height: 40vh; <-- ELIMINAR O AUMENTAR CONSIDERABLEMENTE */
+    max-height: 90vh; /* Permite que ocupe hasta el 90% de la altura de la vista */
+    overflow-y: auto; /* Asegura que tenga scroll si el contenido es demasiado largo */
+    scrollbar-width: none; /* Oculta la barra de scroll para Firefox */
+    -ms-overflow-style: none; /* Oculta la barra de scroll para IE/Edge */
+}
+
+.auth-register-modal .auth-modal-content::-webkit-scrollbar {
+    display: none; /* Oculta la barra de scroll para Webkit (Chrome, Safari) */
+}
+
+
+.auth-close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    background: none;
+    border: none;
+    z-index: 10;
+}
+
+.auth-close-modal:hover {
+    color: #333;
+}
+
+@keyframes authModalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Asegurar que el contenido del modal se ajuste bien */
+.auth-container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-register-container {
+    padding: 20px;
+}
+
+/* Estilos responsivos */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 30px 20px;
+    }
+    
+    .auth-logo {
+        font-size: 2rem;
+    }
+    
+    .auth-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .auth-modal-content { /* Ajuste para móviles */
+        max-height: 95vh; /* Permitir casi toda la altura en móviles */
+        margin: 10px auto; /* Un poco de margen para no tocar los bordes */
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .auth-register-modal .auth-modal-content {
+        max-width: 95%;
+    }
+    
+    .auth-form-row {
+        flex-direction: column;
+    }
+    
+    .auth-half-width {
+        width: 100% !important;
+    }
+    
+    .auth-checkbox-group label {
+        font-size: 0.8rem;
+    }
+}
+
+/* Mejora el diseño de los formularios */
+.auth-compact-form .auth-form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.auth-half-width {
+    width: 48%;
+}
+
+.auth-compact-form .auth-form-group {
+    margin-bottom: 15px;
+}
+
+.auth-compact-form .auth-btn {
+    margin-top: 10px;
+}
+
+.auth-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.auth-error-message {
+    color: #d32f2f;
+    background-color: #fde8e8;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+
+/* Estilos para los select - Versión corregida */
+.auth-form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    background-color: white;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 1em;
+    cursor: pointer;
+    color: #333; /* Mismo color que los inputs */
+    box-shadow: none;
+}
+
+.auth-form-group select:focus {
+    outline: none;
+    border-color: var(--color-resaltado);
+    box-shadow: none;
+}
+
+/* Estilo para select deshabilitado */
+.auth-form-group select:disabled {
+    background-color: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 1; /* Mantener opacidad completa pero con estilo diferente */
+}
+
+/* Asegurar que el contenedor del select tenga posición relativa */
+.auth-form-group {
+    position: relative;
+}
+
+/* Estilos específicos para la segunda parte del formulario */
+#additionalFields .auth-form-group {
+    margin-bottom: 15px;
+}
+
+#additionalFields .auth-form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#additionalFields .auth-form-group input,
+#additionalFields .auth-form-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#additionalFields .auth-checkbox-group {
+    margin: 20px 0;
+}
+
+.field-error-message {
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    display: none;
+    padding: 0;
+    background: none;
+    border: none;
+    font-style: italic;
+}
+
+/* Estilo para cuando hay error */
+.input-error {
+    border-color: #dc3545 !important; /* Color rojo para el borde del input con error */
+}
+
+.error-message {
+    color: #dc3545; /* Color rojo para el texto del error */
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none; /* Asegura que estén ocultos por defecto */
+}

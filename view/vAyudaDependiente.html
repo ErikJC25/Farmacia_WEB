@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - Farmacia San Martín</title>
+    <link rel="stylesheet" href="../public/css/stylesAyudaDependiente.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">💊 Farmacia San Martín</h1>
+            <nav class="nav">
+                <a href="vDependiente.html" class="nav-link">Volver al Sistema</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Guía de Ayuda</h1>
+                    <p class="hero-subtitle">Sistema para Empleados - Farmacia San Martín</p>
+                    <div class="hero-badge">
+                        <span>👋 ¡Buen día!</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Introduction -->
+            <section class="intro-section">
+                <div class="intro-card">
+                    <h2>¿Qué puedes hacer con este sistema?</h2>
+                    <p>Esta guía está diseñada para ayudarte, como empleado de Farmacia San Martín, a gestionar de manera eficiente las operaciones diarias, enfocándote en la consulta del inventario.</p>
+                    
+                    <div class="key-points">
+                        <h3>Puntos Clave de la Plataforma para Empleados:</h3>
+                        <div class="point-list">
+                            <div class="point-item">
+                                <div class="point-icon" style="background-color: var(--color-modulo-inventario);">📦</div>
+                                <div class="point-content">
+                                    <strong>Consultar Inventario:</strong> Verifica el stock y la disponibilidad de los productos.
+                                </div>
+                            </div>
+                            <div class="point-item">
+                                <div class="point-icon" style="background-color: var(--color-modulo-online);">❓</div>
+                                <div class="point-content">
+                                    <strong>Ayuda:</strong> Accede a esta guía para resolver cualquier consulta sobre el funcionamiento del sistema.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Sections -->
+            <section class="sections-container">
+                <!-- Panel Principal -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>1. Panel Principal del Empleado</h2>
+                        <div class="section-icon">🏠</div>
+                    </div>
+                    <div class="section-content">
+                        <p>Al iniciar sesión con tu perfil de Empleado (Farmacéutico), serás recibido por la página principal. Aquí encontrarás las opciones clave para tu rol:</p>
+                        
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background-color: var(--color-modulo-inventario);">📋</div>
+                                <h4>Consultar Inventario</h4>
+                                <p>Haz clic en esta tarjeta para acceder al listado completo de productos y verificar su disponibilidad y stock. Esta es tu herramienta principal para brindar información a los clientes.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background-color: var(--color-modulo-online);">🆘</div>
+                                <h4>Ayuda</h4>
+                                <p>Haz clic aquí para acceder a esta guía detallada, la cual te proporcionará toda la información necesaria para utilizar el sistema de manera efectiva en tu día a día.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultar Inventario -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>2. Consultar Inventario</h2>
+                        <div class="section-icon">📊</div>
+                    </div>
+                    <div class="section-content">
+                        <p>Al hacer clic en la tarjeta "Consultar Inventario", serás dirigido a la sección donde podrás revisar el stock de todos los productos de la farmacia.</p>
+                        
+                        <!-- Subsección 2.1 -->
+                        <div class="subsection">
+                            <h3>2.1 Búsqueda y Filtrado de Productos</h3>
+                            <div class="subsection-content">
+                                <div class="filter-info">
+                                    <div class="filter-item">
+                                        <span class="filter-label">Filtro por Tipos:</span>
+                                        <p>En la parte superior de la tabla, encontrarás un menú desplegable titulado "Filtrar por Tipos". Aquí puedes seleccionar una categoría específica de productos (por ejemplo, OTC, Cosméticos, Bebé) para facilitar tu búsqueda y ver solo los artículos relevantes.</p>
+                                    </div>
+                                    <div class="filter-item">
+                                        <span class="filter-label">Barra de Búsqueda:</span>
+                                        <p>Si el sistema lo permite, aquí podrías tener una barra de búsqueda para escribir el nombre o código de un producto y encontrarlo rápidamente.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subsección 2.2 -->
+                        <div class="subsection">
+                            <h3>2.2 Información Detallada del Inventario</h3>
+                            <div class="subsection-content">
+                                <p>La tabla de "Consultar Inventario" te proporciona la siguiente información clave para cada producto:</p>
+                                
+                                <div class="table-info">
+                                    <div class="table-columns">
+                                        <div class="column-item">
+                                            <span class="column-name">ID</span>
+                                            <span class="column-desc">Un número de identificación interno del sistema para el producto.</span>
+                                        </div>
+                                        <div class="column-item">
+                                            <span class="column-name">CÓDIGO</span>
+                                            <span class="column-desc">El código único del producto (ej. PROD001).</span>
+                                        </div>
+                                        <div class="column-item">
+                                            <span class="column-name">NOMBRE</span>
+                                            <span class="column-desc">El nombre completo del producto (ej. Paracetamol 500mg, Amoxicilina 500mg).</span>
+                                        </div>
+                                        <div class="column-item">
+                                            <span class="column-name">TIPO</span>
+                                            <span class="column-desc">La categoría a la que pertenece el producto (ej. OTC, Cosméticos, Bebé, Salud Bucal).</span>
+                                        </div>
+                                        <div class="column-item">
+                                            <span class="column-name">PRESENTACIÓN</span>
+                                            <span class="column-desc">Describe el formato en el que se vende el producto (ej. Caja x 10 tabletas, Pote 50ml, Paquete x 40 unidades).</span>
+                                        </div>
+                                        <div class="column-item">
+                                            <span class="column-name">PRECIO</span>
+                                            <span class="column-desc">El costo de venta del producto en dólares.</span>
+                                        </div>
+                                        <div class="column-item important">
+                                            <span class="column-name">STOCK</span>
+                                            <span class="column-desc">La cantidad actual de unidades disponibles de ese producto en el inventario. <strong>Este es un dato crucial para informar a los clientes sobre la disponibilidad.</strong></span>
+                                        </div>
+                                        <div class="column-item">
+                                            <span class="column-name">FECHA CREACIÓN</span>
+                                            <span class="column-desc">La fecha en que el producto fue registrado en el sistema (utilizada para referencia interna).</span>
+                                        </div>
+                                        <div class="column-item">
+                                            <span class="column-name">DETALLE</span>
+                                            <span class="column-desc">Un botón azul con la etiqueta "Details" que, al hacer clic, te permitirá ver información aún más específica sobre el producto, como su descripción, ingredientes, o cualquier nota adicional.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subsección 2.3 -->
+                        <div class="subsection">
+                            <h3>2.3 Uso Práctico del Inventario</h3>
+                            <div class="subsection-content">
+                                <div class="practical-tips">
+                                    <div class="tip-item">
+                                        <div class="tip-icon">✅</div>
+                                        <div class="tip-content">
+                                            <strong>Verificar Disponibilidad:</strong> Cuando un cliente pregunte por un producto, utiliza esta tabla para buscarlo por nombre o tipo y verificar rápidamente la columna "STOCK".
+                                        </div>
+                                    </div>
+                                    <div class="tip-item">
+                                        <div class="tip-icon">💬</div>
+                                        <div class="tip-content">
+                                            <strong>Informar al Cliente:</strong> Basado en el "STOCK" y la "PRESENTACIÓN", podrás informar al cliente sobre la disponibilidad del producto y las opciones de compra.
+                                        </div>
+                                    </div>
+                                    <div class="tip-item">
+                                        <div class="tip-icon">🔍</div>
+                                        <div class="tip-content">
+                                            <strong>Detalles del Producto:</strong> Si el cliente necesita más información sobre un artículo, utiliza el botón "Details" para acceder a datos adicionales.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Message -->
+            <section class="footer-message">
+                <div class="message-card">
+                    <div class="message-icon">🌟</div>
+                    <div class="message-content">
+                        <h3>¡Gracias por tu dedicación!</h3>
+                        <p>Esperamos que esta guía te sea de gran utilidad en tus funciones diarias en Farmacia San Martín. Recuerda que tu rol es fundamental para brindar una excelente atención a nuestros clientes, y esta herramienta está aquí para apoyarte.</p>
+                        <p><strong>Si tienes alguna pregunta o necesitas asistencia, no dudes en consultar a tu supervisor.</strong></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="scrollToTop()">
+        <span>↑</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="../public/css/stylesV.css">
+</head>
+
+<body>
+  <main class="contenido-principal" style="max-width:680px;margin:auto">
+    <h2 style="text-align: center;">Resumen de tu compra</h2>
+
+    <div id="resumen"></div>
+
+    <div class="resumen-compra">
+      <div class="resumen-linea"><span>Subtotal:</span><span id="subtotal">$0.00</span></div>
+      <div class="resumen-linea"><span>IVA (12%):</span><span id="iva">$0.00</span></div>
+      <div class="resumen-linea"><span>Descuento:</span><span id="descuento">$0.00</span></div>
+      <div class="resumen-linea"><span>Total:</span><span id="total" class="resumen-total">$0.00</span></div>
+    </div>
+
+    <h3>Forma de envío</h3>
+    <label>
+      <input type="radio" name="metodo_envio" value="domicilio" checked> Envío a domicilio
+    </label><br>
+    <label>
+      <input type="radio" name="metodo_envio" value="recoger"> Recoger en tienda
+    </label>
+
+    <button id="btnConfirmarCompra" class="boton boton-primario" onclick="confirmarCompra()" style="width:100%;margin-top:1rem">
+      <i class="fas fa-credit-card"></i> Confirmar Compra
+    </button>
+    <br><br>
+    <button class="boton boton-outline" onclick="cancelar()">Cancelar</button>
+  </main>
+
+  <script>
+    const carrito = JSON.parse(localStorage.getItem('carritoFarmacia')) || [];
+    if (carrito.length === 0) {
+      alert("No tienes productos en el carrito.");
+      location.href = "catalogo.html";
+    }
+
+    function mostrarResumen() {
+  const carrito = JSON.parse(localStorage.getItem('carritoFarmacia')) || [];
+  const div = document.getElementById('resumen');
+  let html = '<table class="tabla-resumen"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead><tbody>';
+
+  let subtotal = 0;
+
+  carrito.forEach(p => {
+    const precio = parseFloat(p.precio) || 0;
+    const cantidad = parseInt(p.cantidad) || 0;
+    const descuento = p.hasOwnProperty('descuento') ? parseFloat(p.descuento) : 0;
+
+    const precioConDescuento = precio * (1 - descuento);
+    const totalLinea = precioConDescuento * cantidad;
+    subtotal += totalLinea;
+
+    html += `<tr>
+      <td>${p.nombre}</td>
+      <td>${cantidad}</td>
+      <td>$${precio.toFixed(2)}</td>
+      <td>$${totalLinea.toFixed(2)}</td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  div.innerHTML = html;
+
+  const iva = subtotal * 0.12;
+  const total = subtotal + iva;
+
+  document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById('iva').textContent = `$${iva.toFixed(2)}`;
+  document.getElementById('descuento').textContent = `Aplicado en precios`;
+  document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+}
+
+
+    async function confirmarCompra() {
+      try {
+        const carrito = JSON.parse(localStorage.getItem('carritoFarmacia')) || [];
+        if (carrito.length === 0) {
+          alert("Tu carrito está vacío.");
+          return;
+        }
+
+        const metodoEnvioSeleccionado = document.querySelector('input[name="metodo_envio"]:checked');
+        if (!metodoEnvioSeleccionado) {
+          alert("Por favor selecciona una forma de envío.");
+          return;
+        }
+
+        const datos = {
+          metodo_envio: metodoEnvioSeleccionado.value,
+          productos: carrito
+        };
+
+        const res = await fetch('http://localhost/Farmacia_WEB/model/registrarCompra.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+
+        const data = await res.json();
+
+        if (data.exito) {
+          alert("¡Compra registrada con éxito!");
+          localStorage.removeItem('carritoFarmacia');
+          window.location.href = "../view/VPractica.html";
+        } else {
+          alert("Error al procesar la compra: " + (data.mensaje || ''));
+        }
+      } catch (e) {
+        console.error(e);
+        alert("Error de red al enviar la compra.");
+      }
+    }
+
+    function cancelar() {
+      window.history.back();
+    }
+
+    mostrarResumen();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,797 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Variables de Colores - Inspirado en Magic Loops */
+:root {
+    --color-fondo-principal: #f5f5f5;
+    --color-fondo-secundario: #ffffff;
+    --color-fondo-hero: #1a1a1a;
+    --color-texto-principal: #333333;
+    --color-texto-secundario: #666666;
+    --color-texto-claro: #ffffff;
+    --color-resaltado: #f6c944;
+    --color-linea-separadora: #2d2d2d;
+    
+    /* Colores para módulos */
+    --color-modulo-ventas: #4ade80;
+    --color-modulo-online: #3b82f6;
+    --color-modulo-inventario: #f59e0b;
+    --color-modulo-reportes: #ec4899;
+    --color-modulo-usuarios: #ef4444;
+    --color-modulo-configuracion: #8b5cf6;
+    
+    /* Sombras */
+    --sombra-tarjeta: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --sombra-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    /* Espaciado */
+    --espaciado-xs: 0.25rem;
+    --espaciado-sm: 0.5rem;
+    --espaciado-md: 1rem;
+    --espaciado-lg: 1.5rem;
+    --espaciado-xl: 2rem;
+    --espaciado-2xl: 3rem;
+
+    /* Sombras y efectos */
+    --sombra-tarjeta: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --sombra-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --sombra-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    /* Bordes y radios */
+    --radio-pequeño: 6px;
+    --radio-medio: 12px;
+    --radio-grande: 24px;
+}
+
+/* Reset y Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-fondo-principal);
+    color: var(--color-texto-principal);
+    line-height: 1.6;
+    background:var(--color-fondo-principal);
+}
+
+/* Cabecera */
+.cabecera {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: var(--sombra-tarjeta);
+    
+    border: 2px solid black;
+}
+img{
+    width: 50px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo i {
+    font-size: 1.8rem;
+    color: var(--color-resaltado);
+}
+
+.logo a {
+    font-size: 1.8rem;
+    color: var(--color-texto-principal);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navegacion-principal {
+    display: flex;
+    gap: 2rem;
+}
+
+.navegacion-principal a {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-texto-principal);
+    text-decoration: none;
+    padding-bottom: 5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.navegacion-principal a:hover {
+    color: var(--color-modulo-inventario);
+    border-bottom: 2px solid var(--color-resaltado);
+}
+
+/* Contenido Principal */
+.contenido-principal {
+    margin-top: 85px;
+}
+
+
+/* Contenedor principal */
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--espaciado-md);
+}
+/* ===== FILTROS Y BÚSQUEDA ===== */
+
+.barra-filtros {
+    background: var(--color-fondo-secundario);
+    padding: var(--espaciado-lg);
+    box-shadow: var(--sombra-tarjeta);
+    padding:2rem 5% 2rem;
+}
+
+.filtros-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaciado-md);
+    align-items: center;
+}
+
+.campo-busqueda {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.campo-busqueda input {
+    width: 100%;
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    padding-left: 2.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radio-grande);
+    font-size: 1rem;
+}
+
+.campo-busqueda::before {
+    content: '\f002';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: var(--espaciado-md);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-texto-secundario);
+}
+
+.filtros-categoria {
+    display: flex;
+    gap: var(--espaciado-sm);
+    flex-wrap: wrap;
+}
+
+.filtro-categoria {
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    border: 2px solid #e5e7eb;
+    border-radius: var(--radio-pequeño);
+    background: white;
+    cursor: pointer;
+    transition: var(--transicion-rapida);
+    font-size: 0.9rem;
+}
+
+.filtro-categoria:hover,
+.filtro-categoria.activo {
+    border-color: var(--color-resaltado);
+    background: var(--color-resaltado);
+    color: white;
+}
+
+
+
+
+
+
+/* stilos para los productos */
+
+
+/* Pie de Página */
+.pie-pagina {
+    background: var(--color-fondo-hero);
+    color: var(--color-texto-claro);
+    text-align: center;
+    padding: 2rem;
+}
+
+.contenedor-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.logo-footer i {
+    font-size: 1.5rem;
+    color: var(--color-resaltado);
+}
+
+.logo-footer span {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cabecera {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .navegacion-principal {
+        gap: 1rem;
+    }
+
+    .contenedor-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contenido-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .subtitulo-animado {
+        font-size: 1.5rem;
+    }
+
+    .rejilla-modulos {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido-principal {
+        margin-top: 120px;
+    }
+
+    .grupo-botones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-rapidas {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================
+   Nuevos estilos para Modal del Carrito (basado en tu estructura HTML)
+   ========================================================== */
+
+/* Estilos para el Overlay del Modal */
+.modal-overlay {
+    display: none; /* Oculto por defecto */
+    position: fixed; /* Posición fija para cubrir toda la pantalla */
+    z-index: 2000; /* Por encima de la cabecera */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Habilita el scroll si el contenido es demasiado grande */
+    background-color: rgba(0, 0, 0, 0.6); /* Fondo semi-transparente oscuro */
+    backdrop-filter: blur(5px); /* Efecto de desenfoque en el fondo */
+    justify-content: center; /* Centrar el contenido del modal */
+    align-items: center; /* Centrar el contenido del modal */
+    opacity: 0; /* Inicialmente transparente para la animación */
+    transition: opacity 0.3s ease-in-out; /* Transición suave */
+}
+
+/* Estado activo del modal */
+.modal-overlay.activo {
+    display: flex; /* Muestra el modal como flexbox cuando está activo */
+    opacity: 1;
+}
+
+/* Estilos para el Contenido del Modal */
+.modal-contenido {
+    background-color: var(--color-fondo-secundario);
+    padding: var(--espaciado-xl);
+    border-radius: var(--radio-medio);
+    width: 90%;
+    max-width: 550px; /* Ancho máximo para el modal */
+    box-shadow: var(--sombra-modal);
+    position: relative; /* Para posicionar el botón de cerrar */
+    transform: translateY(-20px); /* Pequeño efecto de entrada */
+    transition: transform 0.3s ease-out; /* Transición para el efecto de entrada */
+}
+
+/* Efecto de entrada del contenido cuando el modal está activo */
+.modal-overlay.activo .modal-contenido {
+    transform: translateY(0);
+}
+
+/* Encabezado del Modal */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--espaciado-lg);
+    padding-bottom: var(--espaciado-sm);
+    border-bottom: 1px solid var(--color-fondo-principal); /* Línea divisoria */
+}
+
+.modal-titulo {
+    font-size: 1.8rem;
+    color: var(--color-texto-principal);
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+}
+
+.modal-titulo i {
+    color: var(--color-resaltado);
+    font-size: 1.6rem;
+}
+
+/* Botón de Cerrar Modal */
+.modal-cerrar {
+    background: none;
+    border: none;
+    color: var(--color-texto-secundario);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-cerrar:hover {
+    color: var(--color-modulo-usuarios); /* Rojo al pasar el ratón */
+}
+
+/* Cuerpo del Modal */
+.modal-body {
+    padding-top: var(--espaciado-sm);
+}
+
+/* Contenedor de Productos del Carrito */
+#productosCarrito {
+    max-height: 350px; /* Limita la altura y permite scroll si hay muchos productos */
+    overflow-y: auto;
+    margin-bottom: var(--espaciado-md);
+    padding-right: var(--espaciado-sm); /* Espacio para la barra de scroll */
+}
+
+.carrito-vacio-mensaje {
+    text-align: center;
+    color: var(--color-texto-secundario);
+    font-style: italic;
+    padding: var(--espaciado-lg);
+}
+
+/* Ítem individual en el carrito */
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espaciado-sm) 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.item-carrito:last-child {
+    border-bottom: none; /* No hay borde inferior en el último elemento */
+}
+
+.item-info {
+    flex-grow: 1; /* Permite que la información ocupe el espacio restante */
+}
+
+.item-nombre {
+    font-weight: 500;
+    color: var(--color-texto-principal);
+}
+
+.item-precio {
+    color: var(--color-resaltado);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Controles de cantidad (botones + y -) */
+.item-controles {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+}
+
+.control-cantidad {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: var(--radio-pequeño);
+    overflow: hidden;
+}
+
+.control-cantidad button {
+    background-color: var(--color-fondo-principal);
+    border: none;
+    padding: var(--espaciado-xs) var(--espaciado-sm);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--color-texto-principal);
+    transition: background-color 0.2s ease;
+}
+
+.control-cantidad button:hover:not(:disabled) {
+    background-color: #e9e9e9;
+}
+
+.control-cantidad button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.control-cantidad span {
+    padding: 0 var(--espaciado-sm);
+    font-weight: 500;
+    min-width: 25px; /* Asegura un ancho mínimo para la cantidad */
+    text-align: center;
+}
+
+/* Resumen de Compra (Subtotal, IVA, Total) */
+.resumen-compra {
+    border-top: 2px solid var(--color-fondo-principal);
+    padding-top: var(--espaciado-md);
+    margin-top: var(--espaciado-md);
+    text-align: right;
+}
+
+.resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--espaciado-sm);
+    font-size: 1.1rem;
+    color: var(--color-texto-secundario);
+}
+
+.resumen-linea span:last-child {
+    font-weight: 600;
+    color: var(--color-texto-principal);
+}
+
+.resumen-total {
+    font-size: 1.6rem !important; /* Más grande para el total */
+    font-weight: 700 !important;
+    color: var(--color-resaltado) !important;
+}
+
+/* Botón de Proceder al Pago */
+.boton-grande {
+    padding: var(--espaciado-lg) var(--espaciado-xl);
+    font-size: 1.2rem;
+}
+
+/* --- Estos son los estilos que ya tenías y que también se necesitan --- */
+/* Estilos para las Notificaciones (alertas) */
+.alerta {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 3000;
+    padding: 12px 25px;
+    border-radius: var(--radio-pequeño);
+    color: var(--color-texto-claro);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--sombra-tarjeta);
+    opacity: 0; /* Inicialmente transparente para la animación */
+    transition: opacity 0.5s ease-in-out;
+}
+
+.alerta.alerta-exito {
+    background-color: var(--color-modulo-ventas); /* Verde */
+}
+
+.alerta.alerta-error {
+    background-color: var(--color-modulo-usuarios); /* Rojo */
+}
+
+.alerta.alerta-info {
+    background-color: var(--color-modulo-online); /* Azul */
+}
+
+/* Estilos de las Tarjetas de Producto */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--espaciado-xl); /* Espacio entre las tarjetas */
+    padding: var(--espaciado-xl) 5%;
+}
+
+.tarjeta-producto {
+    background: var(--color-fondo-secundario);
+    border-radius: var(--radio-medio);
+    box-shadow: var(--sombra-tarjeta);
+    overflow: hidden; /* Asegura que la imagen no se salga del borde redondeado */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el ratón */
+    box-shadow: var(--sombra-hover);
+}
+
+.producto-imagen {
+    width: 100%;
+    height: 200px; /* Altura fija para la imagen */
+    background-color: #e0e0e0; /* Fondo si no hay imagen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la imagen para que cubra el área sin distorsionarla */
+    display: block;
+}
+
+.producto-imagen.sin-imagen::before {
+    content: '\f48e'; /* Icono de píldora de Font Awesome para "sin imagen" */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 4rem;
+    color: #a0a0a0;
+}
+
+
+.producto-info {
+    padding: var(--espaciado-lg);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Permite que la info crezca para ocupar espacio */
+}
+
+.producto-categoria {
+    font-size: 0.85rem;
+    color: var(--color-texto-secundario);
+    text-transform: uppercase;
+    margin-bottom: var(--espaciado-sm);
+}
+
+.producto-nombre {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-texto-principal);
+    margin-bottom: var(--espaciado-md);
+    flex-grow: 1; /* Permite que el nombre crezca si es largo */
+}
+
+.producto-precio {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-resaltado);
+    margin-bottom: var(--espaciado-md);
+}
+
+.producto-descuento {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-resaltado);
+    margin-bottom: var(--espaciado-md);
+}
+
+.producto-stock {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--color-texto-secundario);
+    margin-bottom: var(--espaciado-lg);
+}
+
+.stock-indicador {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.stock-disponible { background-color: var(--color-modulo-ventas); } /* Verde */
+.stock-bajo { background-color: var(--color-modulo-inventario); } /* Naranja */
+.stock-agotado { background-color: var(--color-modulo-usuarios); } /* Rojo */
+
+.boton-carrito {
+    background-color: var(--color-fondo-hero); /* Azul */
+    color: var(--color-texto-claro);
+    padding: var(--espaciado-md);
+    border: none;
+    border-radius: var(--radio-pequeño);
+
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: background-color 0.3s ease;
+    width: 100%; /* Ocupa todo el ancho disponible */
+    position: relative;
+    overflow: hidden;
+    transition: .3s ease-in-out all;
+
+    
+}
+.boton-carrito i, span{
+    position: relative;
+    z-index: 2;
+    
+}
+
+.boton-carrito::after{
+    content:"";
+    background-color: var(--color-modulo-inventario);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 1;
+    top: -80px;
+    left: 0;
+    transition: .3s ease-in-out all;
+
+}
+
+.boton-carrito:hover::after{
+    top: 0;
+}
+
+
+/* Estilos para los botones generales (usados en paginación y modal) */
+.boton {
+    padding: var(--espaciado-md) var(--espaciado-lg);
+    border: none;
+    border-radius: var(--radio-pequeño);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.boton-factura {
+  background-color: #007bff;  /* Azul */
+  color: white;
+}
+
+.boton-factura:hover {
+  background-color: #0056b3;
+}
+
+.boton-nota {
+  background-color: #28a745;  /* Verde */
+  color: white;
+}
+
+.boton-nota:hover {
+  background-color: #1e7e34;
+}
+
+
+.boton-primario {
+    background-color: var(--color-resaltado);
+    color: var(--color-texto-claro);
+}
+
+.boton-primario:hover {
+    background-color: var(--color-resaltado);
+}
+
+.boton-outline {
+    background-color: transparent;
+    color: var(--color-texto-principal);
+    border: 2px solid var(--color-texto-secundario);
+}
+
+.boton-outline:hover {
+    background-color: var(--color-fondo-principal);
+    border-color: var(--color-resaltado);
+    color: var(--color-resaltado);
+}
+
+.boton-peligro {
+    background-color: var(--color-modulo-usuarios);
+    color: var(--color-texto-claro);
+}
+
+.boton-peligro:hover {
+    background-color: #c0392b;
+}
+
+.boton-pequeño {
+    padding: var(--espaciado-xs) var(--espaciado-sm);
+    font-size: 0.85rem;
+}
+
+/* Estilos para la Paginación */
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--espaciado-lg);
+    padding: var(--espaciado-xl) 5%;
+}
+
+#infoPaginacion {
+    font-weight: 500;
+    color: var(--color-texto-secundario);
+}
+
+/* Estilo para mensajes de carga/no encontrados */
+.cargando {
+    text-align: center;
+    padding: var(--espaciado-2xl);
+    font-size: 1.2rem;
+    color: var(--color-texto-secundario);
+    width: 100%; /* Asegura que ocupe el espacio */
+}
+
+
+/* Responsive Design - Ajustes adicionales para productos y paginación */
+@media (max-width: 768px) {
+    .grid-productos {
+        grid-template-columns: 1fr; /* Una columna en móviles */
+        padding: var(--espaciado-lg);
+    }
+    .modal-contenido {
+        width: 95%;
+        padding: var(--espaciado-md);
+    }
+    .filtros-contenido {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .campo-busqueda {
+        width: 100%;
+    }
+    .filtros-categoria {
+        width: 100%;
+        justify-content: center;
+    }
+    .filtro-categoria {
+        flex-grow: 1; /* Que los botones de categoría crezcan para ocupar el ancho */
+    }
+    .paginacion {
+        flex-direction: column;
+        gap: var(--espaciado-md);
+        padding: var(--espaciado-lg);
+    }
+}
+
+

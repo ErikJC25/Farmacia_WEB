@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Empleado - Zhuya Farmacia</title>
+    <link rel="stylesheet" href="../public/css/stylesUsers.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">Farmacia San Martín- Empleado</div>
+        <div class="user-info">
+            <div class="user-avatar">CR</div>
+            <div class="user-details">
+                <h3></h3>
+                <p>Farmacéutico</p>
+            </div>
+            <a href="../Index.html" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>¡Buen día!</h1>
+            <p>Gestiona las operaciones diarias de la farmacia</p>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <section class="dashboard-grid">
+            <!-- Consultar Inventario -->
+            <a href="v_consulta_inventario.php" class="module-card module-inventario">
+                <div class="module-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Consultar Inventario</h3>
+                <p>Verifica stock y disponibilidad de productos</p>
+            </a>
+
+            <!-- Atención al Cliente -->
+            <a href="vAyudaDependiente.html" class="module-card module-reportes">
+                <div class="module-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>Ayuda</h3>
+                <p>Brinda un guia sobre como moverse por la interfaz desarrollada para el cliente</p>
+            </a>
+        </section>
+
+    </main>
+<script>
+        // Funcionalidad básica del dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Logout functionality
+            document.querySelector('.logout-btn').addEventListener('click', function(event) { // Se añadió 'event' como parámetro
+                if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                    // Si el usuario confirma (Aceptar), la acción por defecto del enlace (ir a Index.html) se permite.
+                    // No se necesita hacer nada aquí, el navegador seguirá el href automáticamente.
+                } else {
+                    // Si el usuario cancela, se previene la acción por defecto del enlace.
+                    event.preventDefault(); // ¡Esta es la línea clave!
+                }
+            });
+
+            // Add click tracking for module cards
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    console.log('Navegando a:', this.getAttribute('href'));
+                    // Aquí puedes agregar analytics o tracking
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

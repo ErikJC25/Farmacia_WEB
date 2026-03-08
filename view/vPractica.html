@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../public/css/stylesV.css">
+    <!-- contiene todo sobre el catalogo -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Catalogo</title>
+</head>
+
+<body>
+    <!-- Cabecera Principal -->
+    <header class="cabecera">
+        <div class="logo">
+            <i class="fas fa-pills"></i>
+            <a href="vUser.html">Farmacia San Martín</a>
+        </div>
+        <nav class="navegacion-principal">
+            <a href="#inicio">Productos</a>
+            <a href="#nosotros">Ayuda</a>
+            <a href="../Index.html">Home</a>
+
+            <div class="carrito-indicador" onclick="mostrarCarrito()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="carrito-contador" id="contadorCarrito">0</span>
+            </div>
+        </nav>
+
+        <a><img src="../public/img/icons/user.png"></a>
+
+    </header>
+
+
+    <main class="contenido-principal">
+        <!-- Filtros -->
+        <section class="barra-filtros">
+            <div class="filtros-contenido">
+
+                <div class="campo-busqueda">
+                    <input type="text" id="buscarProducto" placeholder="Buscar productos..."
+                        onkeyup="buscarProductos()">
+                </div>
+
+                <div class="filtros-categoria">
+                    <button class="filtro-categoria activo" onclick="filtrarCategoria(event,'todos')">Todos</button>
+                    <button class="filtro-categoria" onclick="filtrarCategoria(event, 'OTC')">OTC</button>
+                    <button class="filtro-categoria" onclick="filtrarCategoria(event, 'Con Receta')">Con Receta</button>
+                    <button class="filtro-categoria" onclick="filtrarCategoria(event,'Higiene')">Higiene</button>
+                    <button class="filtro-categoria" onclick="filtrarCategoria(event,'Salud Bucal')">Salud
+                        Bucal</button>
+                    <button class="filtro-categoria" onclick="filtrarCategoria(event,'Bebé')">Bebé</button>
+                    <button class="filtro-categoria" onclick="filtrarCategoria(event,'Cosméticos')">Cosméticos</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Productos -->
+        <section class="grid-productos" id="listaProductos">
+            <!-- Los productos se cargan aquí -->
+        </section>
+
+
+
+        <!-- Paginación -->
+        <div class="paginacion" id="paginacion">
+            <button class="boton boton-outline" onclick="paginaAnterior()">
+                <i class="fas fa-chevron-left"></i> Anterior
+            </button>
+            <span id="infoPaginacion">Página 1 de 1</span>
+            <button class="boton boton-outline" onclick="paginaSiguiente()">
+                Siguiente <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalCarrito">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2 class="modal-titulo">
+                    <i class="fas fa-shopping-cart"></i> Carrito de Compras
+                </h2>
+                <button class="modal-cerrar" onclick="cerrarCarrito()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="productosCarrito">
+                </div>
+                <div class="resumen-compra">
+                    <div class="resumen-linea">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="resumen-linea">
+                        <span>IVA (12%):</span>
+                        <span id="iva">$0.00</span>
+                    </div>
+                    <div class="resumen-linea">
+                        <span>Total:</span>
+                        <span class="resumen-total" id="total">$0.00</span>
+                    </div>
+                </div>
+                <button class="boton boton-primario boton-grande" style="width: 100%; margin-top: 1rem;"
+                    onclick="procederPago()">
+                    <i class="fas fa-credit-card"></i> Proceder al Pago
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <footer class="pie-pagina">
+        <div class="contenedor-footer">
+            <div class="logo-footer">
+                <i class="fas fa-pills"></i>
+                <span>Farmacia San Martín</span>
+            </div>
+            <p>&copy; 2024 Farmacia San Martín. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <script src="../public/js/jsvCP.js"></script>
+</body>
+
+</html>

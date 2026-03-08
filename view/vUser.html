@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cliente - Farmacia San Martín</title>
+    <link rel="stylesheet" href="../public/css/stylesUsers.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">Farmacia San Martín</div>
+        <div class="user-info">
+            <div class="user-avatar">JD</div>
+            <div class="user-details">
+                <h3></h3>
+                <p>Cliente</p>
+            </div>
+            
+            <button class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>¡Bienvenido!</h1>
+            <p>Encuentra los mejores productos para tu salud y bienestar</p>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <section class="dashboard-grid">
+            <!-- Catálogo -->
+            <a href="vPractica.html" class="module-card module-online">
+                <div class="module-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <h3>Catálogo de Productos</h3>
+                <p>Explora nuestro amplio catálogo de medicamentos, vitaminas y productos de salud</p>
+                <span class="module-badge">Nuevo</span>
+            </a>
+
+            <!-- Ayuda -->
+            <a href="vAyudaUser.html" class="module-card module-inventario">
+                <div class="module-icon">
+                    <i class="fas fa-file-prescription"></i>
+                </div>
+                <h3>Ayuda</h3>
+                <p>Revisa una guía clave para manejar el sistema</p>
+            </a>
+
+            <!-- Configuración de cuenta -->
+            <a href="" class="module-card module-inventario">
+                <div class="module-icon">
+                    <i class="fas fa-file-prescription"></i>
+                </div>
+                <h3>Configuración</h3>
+                <p>Revisa los Datos de tu cuenta</p>
+            </a>
+    </main>
+
+    <script>
+        // Funcionalidad básica del dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Logout functionality
+            document.querySelector('.logout-btn').addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                    window.location.href = '../Index.html';
+                }
+            });
+
+            // Add click tracking for module cards
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    console.log('Navegando a:', this.getAttribute('href'));
+                    // Aquí puedes agregar analytics o tracking
+                });
+            });
+        });
+    </script>
+</body>
+</html>

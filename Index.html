@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmacia San Martín - Sistema de Farmacia</title>
+    <link rel="stylesheet" href="public/css/styles.css" />
+    <link rel="stylesheet" href="public/css/cssIngresoRegistro.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Cabecera Principal -->
+    <header class="cabecera">
+        <div class="logo">
+            <i class="fas fa-pills"></i>
+            <a href="#">Farmacia San Martín</a>
+        </div>
+
+        <nav class="navegacion-principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#contenido-principal">Servicios</a>
+            <a href="#pie-pagina">Nosotros</a>
+        </nav>
+
+        <div class="botones-ingreso">
+            <a class="boton-ingresar" href="#" id="openLoginModal">Ingresar</a>
+            <a class="boton-registrar" href="#" id="openRegisterModal">Registrarse</a>
+        </div>
+    </header>
+
+
+ <!-- Modales de Ingreso y Registro -->
+
+<!-- Modal de Login -->
+<div class="auth-modal" id="loginModal">
+    <div class="auth-modal-content">
+        <span class="auth-close-modal" id="closeLoginModal">&times;</span>
+        <div class="auth-container">
+            <div class="auth-logo">Farmacia San Martín</div>
+            <p class="auth-subtitle">Bienvenido de vuelta</p>
+            
+            <form action="model/login.php" method="post" id="loginForm">
+                <div class="auth-form-group">
+                    <label for="usuario_o_email">Usuario o Correo electrónico:</label>
+                    <input type="text" name="usuario_o_email" id="usuario_o_email" required>
+                </div>
+                
+                <div class="auth-form-group">
+                    <label for="passwordLogin">Contraseña:</label>
+                    <input type="password" name="password" id="password" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">Ingresar</button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>o</span>
+            </div>
+            
+            <p class="auth-link">
+                ¿No tienes cuenta? <a href="#" id="switchToRegister">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Registro -->
+<div class="auth-modal" id="registerModal">
+    <div class="auth-modal-content">
+        <span class="auth-close-modal" id="closeRegisterModal">&times;</span>
+        <div class="auth-container auth-register-container">
+            
+            
+            <form action="model/registrarClientes.php" method="post" class="auth-compact-form" id="registerForm">
+                
+                
+                <!-- Primera parte del formulario -->
+                <div id="basicFields">
+                    <div class="auth-logo">Farmacia San Martín</div>
+                     <p class="auth-subtitle">Crea tu cuenta</p>
+                    <div class="auth-form-row">
+                        <div class="auth-form-group auth-half-width">
+                            <label for="nombre_completo">Nombre Completo</label>
+                            <input type="text" id="nombre_completo" name="nombre_completo" required>
+                        </div>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label for="contrasena">Contraseña</label>
+                            <input type="password" id="contrasena" name="contrasena" required>
+                    </div>
+
+                    <div class="auth-form-group">
+                        <label for="confirmPassword">Confirmar</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+
+
+                    <button type="button" class="auth-btn" id="showMoreFields">Continuar</button>
+                </div>
+
+                <!-- Segunda parte del formulario (oculta inicialmente) -->
+                <div id="additionalFields" style="display: none;">
+                    
+                    <div class="auth-form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="text" id="telefono" name="telefono" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label for="direccion">Dirección</label>
+                        <input type="text" id="direccion" name="direccion" required>
+                    </div>
+
+                    <div class="auth-form-group">
+                        <label for="provincia">Provincia</label>
+                        <select id="provincia" name="provincia" required>
+                            <option value="">Seleccione una provincia</option>
+                            <option value="Azuay">Azuay</option>
+                            <option value="Bolívar">Bolívar</option>
+                            <option value="Cañar">Cañar</option>
+                            <option value="Carchi">Carchi</option>
+                            <option value="Chimborazo">Chimborazo</option>
+                            <option value="Cotopaxi">Cotopaxi</option>
+                            <option value="El Oro">El Oro</option>
+                            <option value="Esmeraldas">Esmeraldas</option>
+                            <option value="Galápagos">Galápagos</option>
+                            <option value="Guayas">Guayas</option>
+                            <option value="Imbabura">Imbabura</option>
+                            <option value="Loja">Loja</option>
+                            <option value="Los Ríos">Los Ríos</option>
+                            <option value="Manabí">Manabí</option>
+                            <option value="Morona Santiago">Morona Santiago</option>
+                            <option value="Napo">Napo</option>
+                            <option value="Orellana">Orellana</option>
+                            <option value="Pastaza">Pastaza</option>
+                            <option value="Pichincha">Pichincha</option>
+                            <option value="Santa Elena">Santa Elena</option>
+                            <option value="Santo Domingo">Santo Domingo de los Tsáchilas</option>
+                            <option value="Sucumbíos">Sucumbíos</option>
+                            <option value="Tungurahua">Tungurahua</option>
+                            <option value="Zamora Chinchipe">Zamora Chinchipe</option>
+                        </select>
+                    </div>
+
+                   
+                    <div class="auth-form-group">
+                        <label for="ciudad">Ciudad</label>
+                        <input type="text" id="ciudad" name="ciudad" required>
+                    </div>
+
+
+                    <div class="auth-form-group">
+                        <label for="codigo_postal">Código Postal</label>
+                        <input type="text" id="codigo_postal" name="codigo_postal" required>
+                    </div>
+                    
+                    <div class="auth-checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            Acepto términos y política de privacidad
+                        </label>
+                    </div>
+                    
+                    <div class="auth-form-buttons">
+                        <button type="button" class="auth-btn auth-btn-secondary" id="backToBasic">Atrás</button>
+                        <button type="submit" class="auth-btn">Crear cuenta</button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="auth-divider">
+                <span>o</span>
+            </div>
+            
+            <p class="auth-link">
+                ¿Ya tienes cuenta? <a href="#" id="switchToLogin">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </div>
+</div>
+    <!-- Contenido Principal -->
+    <main class="contenido-principal" >
+        
+        <!-- Sección Hero -->
+        <section class="seccion-hero" id="inicio">
+            <div class="contenedor-hero">
+                <div class="contenido-hero" >
+                    <h1 id="contenido-principal">Sistema de Gestión <span class="texto-resaltado">Farmacéutica</span></h1>
+                    <h3 class="subtitulo-animado">Administra tu <span class="texto-animado"></span></h3>
+                    <p class="descripcion-hero">
+                        Controla todas las operaciones de tu farmacia desde un solo lugar. 
+                        Ventas, inventario, reportes y más, todo integrado en una plataforma fácil de usar.
+                    </p>
+
+                    <div class="iconos-sociales">
+                        <a href="#" class="icono-social"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="icono-social"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="icono-social"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="icono-social"><i class="fab fa-telegram"></i></a>
+                    </div>
+
+                    <div class="grupo-botones">
+                        <a href="#modulos" class="boton-principal">Comenzar</a>
+                        <a href="#contacto" class="boton-secundario">Contacto</a>
+                    </div>
+                </div>
+
+                <div class="imagen-hero">
+                    <div class="contenedor-imagen">
+                        <i class="fas fa-pills icono-principal"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Línea Separadora -->
+        <div class="linea-separadora"></div>
+
+        <!-- Sección de Módulos -->
+        <section class="seccion-modulos" id="modulos">
+            <div class="contenedor-modulos">
+                <div class="encabezado-modulos">
+                    <h2 class="titulo-modulos">Módulos del Sistema</h2>
+                    <p class="subtitulo-modulos">Gestiona todos los aspectos de tu farmacia</p>
+                </div>
+
+                <div class="rejilla-modulos">
+                    
+                    <!-- Módulo Ventas -->
+                    <div class="tarjeta-modulo modulo-ventas">
+                        <div class="icono-modulo">
+                            <i class="fas fa-cash-register"></i>
+                        </div>
+                        <h3 class="titulo-modulo">Gestión de Ventas</h3>
+                        <p class="descripcion-modulo">
+                            Registra ventas, genera facturas y controla el flujo de caja diario de tu farmacia.
+                        </p>
+                        <div class="estadisticas-modulo">
+                            <div class="estadistica">
+                                <div class="numero-estadistica">1,234</div>
+                                <div class="etiqueta-estadistica">Ventas Hoy</div>
+                            </div>
+                            <div class="estadistica">
+                                <div class="numero-estadistica">$45,678</div>
+                                <div class="etiqueta-estadistica">Ingresos</div>
+                            </div>
+                        </div>
+                        <div class="acciones-rapidas">
+                            <button class="boton-accion">Nueva Venta</button>
+                            <button class="boton-accion">Historial</button>
+                        </div>
+                    </div>
+
+                    <!-- Módulo Ventas Online -->
+                    <div class="tarjeta-modulo modulo-online">
+                        <div class="icono-modulo">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="titulo-modulo">Ventas Online</h3>
+                        <p class="descripcion-modulo">
+                            Gestiona pedidos en línea, entregas a domicilio y mantén tu catálogo actualizado.
+                        </p>
+                        <div class="estadisticas-modulo">
+                            <div class="estadistica">
+                                <div class="numero-estadistica">156</div>
+                                <div class="etiqueta-estadistica">Pedidos</div>
+                            </div>
+                            <div class="estadistica">
+                                <div class="numero-estadistica">98%</div>
+                                <div class="etiqueta-estadistica">Satisfacción</div>
+                            </div>
+                        </div>
+                        <div class="acciones-rapidas">
+                            <button class="boton-accion">Nuevo Pedido</button>
+                            <button class="boton-accion">Entregas</button>
+                        </div>
+                    </div>
+
+                    <!-- Módulo Inventario -->
+                    <div class="tarjeta-modulo modulo-inventario">
+                        <div class="icono-modulo">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <h3 class="titulo-modulo">Control de Inventario</h3>
+                        <p class="descripcion-modulo">
+                            Monitorea stock, recibe alertas de productos agotados y gestiona proveedores.
+                        </p>
+                        <div class="estadisticas-modulo">
+                            <div class="estadistica">
+                                <div class="numero-estadistica">2,456</div>
+                                <div class="etiqueta-estadistica">Productos</div>
+                            </div>
+                            <div class="estadistica">
+                                <div class="numero-estadistica">23</div>
+                                <div class="etiqueta-estadistica">Alertas</div>
+                            </div>
+                        </div>
+                        <div class="acciones-rapidas">
+                            <button class="boton-accion">Ver Stock</button>
+                            <button class="boton-accion">Alertas</button>
+                        </div>
+                    </div>
+
+                    <!-- Módulo Reportes -->
+                    <div class="tarjeta-modulo modulo-reportes">
+                        <div class="icono-modulo">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="titulo-modulo">Reportes y Análisis</h3>
+                        <p class="descripcion-modulo">
+                            Genera reportes detallados y obtén insights para tomar mejores decisiones.
+                        </p>
+                        <div class="estadisticas-modulo">
+                            <div class="estadistica">
+                                <div class="numero-estadistica">15</div>
+                                <div class="etiqueta-estadistica">Reportes</div>
+                            </div>
+                            <div class="estadistica">
+                                <div class="numero-estadistica">24/7</div>
+                                <div class="etiqueta-estadistica">Acceso</div>
+                            </div>
+                        </div>
+                        <div class="acciones-rapidas">
+                            <button class="boton-accion">Generar</button>
+                            <button class="boton-accion">Dashboard</button>
+                        </div>
+                    </div>
+
+                    <!-- Módulo Usuarios -->
+                    <div class="tarjeta-modulo modulo-usuarios">
+                        <div class="icono-modulo">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="titulo-modulo">Gestión de Usuarios</h3>
+                        <p class="descripcion-modulo">
+                            Administra empleados, clientes y controla accesos del sistema.
+                        </p>
+                        <div class="estadisticas-modulo">
+                            <div class="estadistica">
+                                <div class="numero-estadistica">48</div>
+                                <div class="etiqueta-estadistica">Usuarios</div>
+                            </div>
+                            <div class="estadistica">
+                                <div class="numero-estadistica">5</div>
+                                <div class="etiqueta-estadistica">Roles</div>
+                            </div>
+                        </div>
+                        <div class="acciones-rapidas">
+                            <button class="boton-accion">Nuevo Usuario</button>
+                            <button class="boton-accion">Permisos</button>
+                        </div>
+                    </div>
+
+                    <!-- Módulo Configuración -->
+                    <div class="tarjeta-modulo modulo-configuracion">
+                        <div class="icono-modulo">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3 class="titulo-modulo">Configuración</h3>
+                        <p class="descripcion-modulo">
+                            Personaliza el sistema, configura impresoras y opciones de backup.
+                        </p>
+                        <div class="estadisticas-modulo">
+                            <div class="estadistica">
+                                <div class="numero-estadistica">12</div>
+                                <div class="etiqueta-estadistica">Módulos</div>
+                            </div>
+                            <div class="estadistica">
+                                <div class="numero-estadistica">99.9%</div>
+                                <div class="etiqueta-estadistica">Uptime</div>
+                            </div>
+                        </div>
+                        <div class="acciones-rapidas">
+                            <button class="boton-accion">Configurar</button>
+                            <button class="boton-accion">Backup</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="pie-pagina" id="pie-pagina">
+        <div class="contenedor-footer">
+            <div class="logo-footer">
+                <i class="fas fa-pills"></i>
+                <span>Farmacia San Martín</span>
+            </div>
+            <p>&copy; 2024 San Martín. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    
+    <script src="public/js/jsIngReg.js"></script>
+
+</body>
+</html>

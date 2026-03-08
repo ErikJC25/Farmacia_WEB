@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía de Ayuda - Farmacia San Martín</title>
+    <link rel="stylesheet" href="../public/css/stylesAyudaAdmin.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1 class="header-title">Farmacia San Martín</h1>
+        <p class="header-subtitle">Guía de Ayuda para Administradores</p>
+        <a href="vAdmin.html" class="nav-link">Volver al Sistema</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2>¡Bienvenido al Panel de Administración!</h2>
+        <p>
+          Esta guía está diseñada para ayudarte a gestionar y supervisar todas
+          las operaciones de la farmacia de manera eficiente.
+        </p>
+      </section>
+
+      <nav class="navigation">
+        <h3>Navegación Rápida</h3>
+        <div class="nav-buttons">
+          <button class="nav-btn" onclick="scrollToSection('productos')">
+            Gestión de Productos
+          </button>
+          <button class="nav-btn" onclick="scrollToSection('proveedores')">
+            Gestión de Proveedores
+          </button>
+          <button class="nav-btn" onclick="scrollToSection('devoluciones')">
+            Devoluciones
+          </button>
+          <button class="nav-btn" onclick="scrollToSection('reportes')">
+            Reportes
+          </button>
+          <button class="nav-btn" onclick="scrollToSection('configuracion')">
+            Configuración
+          </button>
+          <button class="nav-btn" onclick="scrollToSection('tienda')">
+            Tienda Online
+          </button>
+          <button class="nav-btn" onclick="scrollToSection('usuarios')">
+            Gestión de Usuarios
+          </button>
+        </div>
+      </nav>
+
+      <section class="modules-overview">
+        <h3>Módulos Principales</h3>
+        <div class="modules-grid">
+          <div class="module-card inventario">
+            <h4>Gestión de Productos</h4>
+            <p>
+              Controla el stock, precios y disponibilidad de todos los
+              productos.
+            </p>
+          </div>
+          <div class="module-card online">
+            <h4>Tienda Online</h4>
+            <p>Gestiona el catálogo web, promociones y pedidos en línea.</p>
+          </div>
+          <div class="module-card ventas">
+            <h4>Gestión de Proveedores</h4>
+            <p>Administra la información de los proveedores de la farmacia.</p>
+          </div>
+          <div class="module-card reportes">
+            <h4>Reportes</h4>
+            <p>
+              Genera informes clave para analizar métricas de ventas, inventario
+              y rendimiento.
+            </p>
+          </div>
+          <div class="module-card configuracion">
+            <h4>Configuración</h4>
+            <p>Ajusta los parámetros generales del sistema.</p>
+          </div>
+          <div class="module-card usuarios">
+            <h4>Gestión de Usuarios</h4>
+            <p>
+              Administra a los empleados y los permisos del sistema (solo
+              administradores).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="productos" class="help-section">
+        <h3>1. Panel de Administración Principal</h3>
+        <p>
+          Al iniciar sesión como administrador, serás dirigido al
+          <strong>Panel de Administración</strong>. Desde aquí, tienes acceso a
+          todas las secciones principales de gestión.
+        </p>
+
+        <div class="quick-actions">
+          <h4>Acciones Rápidas Disponibles:</h4>
+          <ul>
+            <li>
+              <span class="action-item">Agregar Producto:</span> Acceso directo
+              para añadir un nuevo producto al inventario
+            </li>
+            <li>
+              <span class="action-item">Procesar Pedido:</span> Atajo para
+              gestionar pedidos pendientes
+            </li>
+            <li>
+              <span class="action-item">Stock Bajo:</span> Consulta rápidamente
+              los productos con bajo stock
+            </li>
+            <li>
+              <span class="action-item">Backup Sistema:</span> Realiza una copia
+              de seguridad de la base de datos
+            </li>
+            <li>
+              <span class="action-item">Ver Alertas:</span> Consulta las
+              notificaciones o alertas del sistema
+            </li>
+            <li>
+              <span class="action-item">Soporte Técnico:</span> Enlace a
+              información de soporte
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="productos" class="help-section">
+        <h3>2. Gestión de Productos</h3>
+        <p>
+          En esta sección podrás administrar el inventario completo de la
+          farmacia.
+        </p>
+
+        <div class="feature-box">
+          <h4>Funcionalidades Principales:</h4>
+          <ul>
+            <li>
+              <strong>Filtro por Tipos:</strong> Utiliza el menú desplegable
+              para visualizar productos de categorías específicas
+            </li>
+            <li>
+              <strong>Tabla de Productos:</strong> Información detallada
+              incluyendo ID, CÓDIGO, NOMBRE, TIPO, PRESENTACIÓN, PRECIO, STOCK y
+              FECHA CREACIÓN
+            </li>
+            <li>
+              <strong>Detalles:</strong> Botón "Details" (texto azul) para ver
+              información específica del producto
+            </li>
+            <li>
+              <strong>Editar:</strong> Botón "Editor" (texto azul) para
+              modificar datos de productos existentes
+            </li>
+            <li>
+              <strong>Agregar Nuevo Producto:</strong> Botón verde en la esquina
+              superior derecha
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="proveedores" class="help-section">
+        <h3>3. Gestión de Proveedores</h3>
+        <p>
+          Administra la base de datos de tus proveedores de manera eficiente.
+        </p>
+
+        <div class="feature-box">
+          <h4>Opciones Disponibles:</h4>
+          <ul>
+            <li>
+              <strong>Agregar Proveedor:</strong> Botón verde para registrar un
+              nuevo proveedor
+            </li>
+            <li>
+              <strong>Lista de Proveedores:</strong> Visualización de todos los
+              proveedores registrados
+            </li>
+            <li>
+              <strong>Estado Inicial:</strong> Si no hay proveedores, se muestra
+              el mensaje "No existen proveedores registrados"
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="devoluciones" class="help-section">
+        <h3>4. Devoluciones a Proveedores</h3>
+        <p>Gestiona el proceso de retorno de productos a tus proveedores.</p>
+
+        <div class="feature-box">
+          <h4>Proceso de Devolución:</h4>
+          <ul>
+            <li>
+              <strong>Filtro por Tipos:</strong> Similar a la gestión de
+              productos, filtra por categorías
+            </li>
+            <li>
+              <strong>Tabla de Productos:</strong> Muestra productos disponibles
+              para devolución
+            </li>
+            <li>
+              <strong>Detalle:</strong> Botón "Details" (texto azul) para ver
+              información específica
+            </li>
+            <li>
+              <strong>Devolver:</strong> Botón "Devolver" (texto azul) para
+              iniciar el proceso de devolución
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="reportes" class="help-section">
+        <h3>5. Reportes</h3>
+        <p>
+          Genera informes importantes para el análisis y la toma de decisiones.
+        </p>
+
+        <div class="feature-box">
+          <h4>Tipos de Reportes:</h4>
+          <ul>
+            <li>
+              <strong>Métricas de Ventas:</strong> Información sobre el
+              rendimiento de las ventas
+            </li>
+            <li>
+              <strong>Inventario:</strong> Estado actual del stock de productos
+            </li>
+            <li>
+              <strong>Rendimiento:</strong> Otros indicadores clave de desempeño
+              de la farmacia
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="configuracion" class="help-section">
+        <h3>6. Configuración</h3>
+        <p>
+          Ajusta los parámetros generales del sistema según las necesidades de
+          la farmacia.
+        </p>
+
+        <div class="feature-box">
+          <h4>Configuraciones Disponibles:</h4>
+          <ul>
+            <li>Horarios de operación</li>
+            <li>Políticas de la farmacia</li>
+            <li>Preferencias del sistema</li>
+            <li>Parámetros generales</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="tienda" class="help-section">
+        <h3>7. Tienda Online</h3>
+        <p>
+          Controla la presencia de la farmacia en línea y gestiona el comercio
+          electrónico.
+        </p>
+
+        <div class="feature-box">
+          <h4>Gestión de Tienda Online:</h4>
+          <ul>
+            <li>
+              <strong>Catálogo Web:</strong> Gestiona los productos visible en
+              la web
+            </li>
+            <li>
+              <strong>Promociones:</strong> Crea y edita promociones especiales
+            </li>
+            <li>
+              <strong>Pedidos Online:</strong> Supervisa los pedidos realizados
+              a través de la plataforma
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="usuarios" class="help-section">
+        <h3>8. Gestión de Usuarios (Solo Administradores)</h3>
+        <div class="warning-box">
+          <strong>⚠️ ACCESO RESTRINGIDO:</strong> Esta funcionalidad es
+          exclusiva para usuarios con rol de administrador.
+        </div>
+
+        <div class="feature-box">
+          <h4>Funcionalidades de Gestión de Usuarios:</h4>
+          <ul>
+            <li>
+              <strong>Tabla de Usuarios:</strong> Visualiza información de todos
+              los usuarios del sistema
+            </li>
+            <li>
+              <strong>Gestión de Empleados:</strong> Administra cuentas de
+              empleados
+            </li>
+            <li>
+              <strong>Control de Administradores:</strong> Gestiona otros
+              usuarios administradores
+            </li>
+            <li>
+              <strong>Roles y Permisos:</strong> Controla el acceso y
+              privilegios de cada usuario
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="support-section">
+        <h3>¿Necesitas más ayuda?</h3>
+        <p>
+          Si tienes alguna pregunta adicional o necesitas soporte técnico, no
+          dudes en consultar los recursos disponibles o contactar al equipo
+          técnico.
+        </p>
+        <div class="support-buttons">
+          <button class="support-btn">Contactar Soporte</button>
+          <button class="support-btn">Documentación Técnica</button>
+          <button class="support-btn">Preguntas Frecuentes</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Farmacia San Martín. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

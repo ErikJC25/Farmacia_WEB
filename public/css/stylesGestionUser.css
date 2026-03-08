@@ -1,0 +1,329 @@
+/* Variables globales para colores, sombras, radios, etc */
+:root {
+  --primary-color: #5843e4;
+  --primary-color-hover: #3a2acb;
+  --secondary-color: #7872f5;
+  --background-color: #f0f1f8;
+  --text-color: #3b3f5c;
+  --text-color-light: #8f9098;
+  --border-radius: 16px;
+  --shadow-light: 0px 10px 15px rgba(44, 44, 44, 0.03);
+  --shadow-strong: 0px 14px 20px rgba(44, 44, 44, 0.06);
+  --shadow-hover: 0px 14px 20px rgba(44, 44, 44, 0.15);
+}
+
+/* Reset y configuración base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100vh;
+}
+
+/* Layout general con grid */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  position: fixed;
+  height: 100vh;
+  width: 260px;
+  overflow-y: auto;
+}
+
+.sidebar a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a:focus {
+  color: #fff;
+  transform: translateX(4px);
+  outline: none;
+}
+
+/* Main content */
+.main-content {
+  padding: 3rem 3rem 0 3rem;
+  margin-left: 260px;
+  overflow-y: auto;
+  height: 100vh;
+  background-color: #fff;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.5vw + 1rem, 3rem);
+  color: var(--primary-color);
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-menu .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+/* Tarjetas de módulos */
+.module-card {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+.module-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-5px);
+}
+
+.module-icon {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.8rem;
+  font-size: 1.75rem;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* Contenedores para las tablas con scroll */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 2rem;
+}
+
+/* Tablas */
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+}
+
+.table thead {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 700;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: #f5f7ff;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--border-radius);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: var(--shadow-light);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--primary-color-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.btn-outline:hover,
+.btn-outline:focus {
+  background-color: var(--primary-color);
+  color: white;
+  outline: none;
+}
+
+/* Inputs y selects */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  box-shadow: var(--shadow-light);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px var(--primary-color);
+  outline: none;
+}
+
+/* Modales */
+.modal-content {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-strong);
+  padding: 2rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+.modal-header {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 0.5rem;
+}
+
+.modal-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Scrollbar personalizado para sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+/* Utilidades */
+.text-center {
+  text-align: center;
+}
+
+.mt-2 {
+  margin-top: 2rem;
+}
+
+.mb-2 {
+  margin-bottom: 2rem;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.flex-center {
+  justify-content: center;
+}
+
+.gap-1 {
+  gap: 1rem;
+}
+
+/* Agregar en tu archivo CSS */
+select:disabled {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+  opacity: 1; /* Mantener opacidad completa para mejor legibilidad */
+}
+
+/* Estilo para el tooltip */
+.tooltip-inner {
+  max-width: 300px;
+  background-color: #6c757d;
+}
+
+/* Agregar al archivo CSS */
+select[disabled] {
+  background-color: #f8f9fa !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important; /* Mantener completamente visible */
+  border: 1px solid #ced4da !important;
+}
+
+/* Agregar en tu archivo CSS */
+select:disabled {
+  background-color: #f8f9fa !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+  border: 1px solid #ced4da !important;
+  color: #495057 !important;
+}
